@@ -1,0 +1,50 @@
+name: Deploy draft site
+
+on:
+  push:
+    branches: [strapi]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: draft
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DRAFT_HOST: ${{ secrets.DRAFT_HOST }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        run: npm run build
+        env:
+          STRAPI_URL: ${{ secrets.STRAPI_URL }}
+          STRAPI_TOKEN: ${{ secrets.STRAPI_TOKEN }}
+
+      - name: Copy root files to dist
+        run: cp *.png dist/
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          action: upload
+          azure_static_web_apps_api_token: ${{ secrets.DRAFT_DEPLOY_TOKEN }}
+          app_location: dist
+          skip_app_build: true
+          skip_api_build: true
+          config_file_location: infra/draft

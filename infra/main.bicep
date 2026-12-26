@@ -1,7 +1,7 @@
 param location string = resourceGroup().location
 param draftLocation string = 'eastasia'
 param allowedIp string
-param cmsPublic bool = false
+param cmsPublic bool = true
 param ssoClientId string = '73ee7f47-cc22-42ef-8bc7-8e46df92b12e'
 
 var suffix = uniqueString(resourceGroup().id)
