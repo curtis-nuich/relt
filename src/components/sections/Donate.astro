@@ -1,0 +1,108 @@
+---
+import Section from "../Section.astro";
+import { markdown, newTab, type Section as Data } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { action, note, body } = Astro.props.section;
+---
+
+<Section>
+  <div class="donate fade-in-up">
+    <div class="donate-action">
+      {
+        action && (
+          <a href={action.url} class="donate-button" {...newTab(action)}>
+            {action.label}
+          </a>
+        )
+      }
+      {note && <p class="donate-note">{note}</p>}
+    </div>
+
+    {body && <div class="donate-body" set:html={markdown(body)} />}
+  </div>
+</Section>
+
+<style>
+  .donate {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--color-bg-white);
+    padding: var(--space-2xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .donate-action {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .donate-button {
+    flex: none;
+    display: inline-block;
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: white;
+    background: var(--color-primary);
+    padding: var(--space-md) var(--space-2xl);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+  }
+
+  .donate-button:hover,
+  .donate-button:focus {
+    color: white;
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .donate-note {
+    margin: 0;
+    color: var(--color-text-medium);
+    line-height: 1.6;
+  }
+
+  .donate-body {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid #eee;
+    color: var(--color-text-medium);
+  }
+
+  .donate-body :global(p) {
+    line-height: 1.7;
+  }
+
+  .donate-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .donate {
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .donate-action {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .donate-button {
+      font-size: var(--text-lg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .donate-button:hover {
+      transform: none;
+    }
+  }
+</style>

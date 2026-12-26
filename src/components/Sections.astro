@@ -1,0 +1,43 @@
+---
+import type { Section } from "../lib/strapi";
+import Hero from "./sections/Hero.astro";
+import Prose from "./sections/Prose.astro";
+import Stats from "./sections/Stats.astro";
+import CardGrid from "./sections/CardGrid.astro";
+import RoleTiles from "./sections/RoleTiles.astro";
+import TeamGrid from "./sections/TeamGrid.astro";
+import Faq from "./sections/Faq.astro";
+import DocumentList from "./sections/DocumentList.astro";
+import ResourceGrid from "./sections/ResourceGrid.astro";
+import Testimonials from "./sections/Testimonials.astro";
+import CtaBanner from "./sections/CtaBanner.astro";
+import Donate from "./sections/Donate.astro";
+import Contact from "./sections/Contact.astro";
+
+interface Props {
+  sections: Section[];
+}
+
+const components: Record<string, any> = {
+  "sections.hero": Hero,
+  "sections.prose": Prose,
+  "sections.stats": Stats,
+  "sections.card-grid": CardGrid,
+  "sections.role-tiles": RoleTiles,
+  "sections.team-grid": TeamGrid,
+  "sections.faq": Faq,
+  "sections.document-list": DocumentList,
+  "sections.resource-grid": ResourceGrid,
+  "sections.testimonials": Testimonials,
+  "sections.cta-banner": CtaBanner,
+  "sections.donate": Donate,
+  "sections.contact": Contact,
+};
+---
+
+{
+  Astro.props.sections.map((section) => {
+    const Component = components[section.__component];
+    return Component && <Component section={section} />;
+  })
+}

@@ -1,0 +1,107 @@
+---
+import Section from "../Section.astro";
+import TeamMember from "../TeamMember.astro";
+import { mediaUrl, type Person, type Section as Data } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, body, people, footnote } = Astro.props.section;
+---
+
+<Section class="team-section">
+  <div class="team-header fade-in-up">
+    {heading && <h2 class="section-heading">{heading}</h2>}
+    {body && <p class="team-intro">{body}</p>}
+  </div>
+
+  <div class="team-grid">
+    {
+      people.map((person: Person) => (
+        <div class="fade-in-up">
+          <TeamMember
+            name={person.name}
+            role={person.role}
+            photo={person.photo ? mediaUrl(person.photo) : undefined}
+            bio={person.bio}
+          />
+        </div>
+      ))
+    }
+  </div>
+
+  {footnote && <p class="footnote fade-in-up">{footnote}</p>}
+</Section>
+
+<style>
+  .team-header {
+    max-width: 800px;
+    margin: 0 auto var(--space-3xl);
+    text-align: center;
+  }
+
+  .section-heading {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-text-dark);
+  }
+
+  .team-intro {
+    font-size: var(--text-lg);
+    color: var(--color-text-medium);
+    line-height: 1.7;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: stretch;
+  }
+
+  .team-grid > div {
+    display: flex;
+    height: 100%;
+  }
+
+  .team-grid > div:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+
+  .footnote {
+    text-align: center;
+    font-style: italic;
+    color: var(--color-text-medium);
+    max-width: 700px;
+    margin: var(--space-2xl) auto 0;
+    font-size: var(--text-base);
+    padding: var(--space-lg);
+    background: var(--color-bg-primary);
+    border-radius: var(--radius-md);
+  }
+
+  @media (max-width: 1024px) {
+    .team-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-heading {
+      font-size: var(--text-2xl);
+    }
+
+    .team-intro {
+      font-size: var(--text-base);
+    }
+
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+import Section from "../Section.astro";
+import { markdown, mediaUrl, type Section as Data } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, body, resources } = Astro.props.section;
+
+const skills = ["Listening", "Reading", "Writing", "Speaking"];
+const levels = ["A1", "A2", "B1", "B2", "C1", "C2"].filter((level) =>
+  resources.some((resource: Data) => resource.level === level),
+);
+const find = (level: string, skill: string) =>
+  resources.find((resource: Data) => resource.level === level && resource.skill === skill);
+---
+
+<Section>
+  <div class="resources fade-in-up">
+    {heading && <h2>{heading}</h2>}
+    {body && <div class="intro" set:html={markdown(body)} />}
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <td />
+            {skills.map((skill) => <th scope="col">{skill}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            levels.map((level) => (
+              <tr>
+                <th scope="row">{level}</th>
+                {skills.map((skill) => {
+                  const resource = find(level, skill);
+                  return (
+                    <td>
+                      {resource?.pdf && <a href={mediaUrl(resource.pdf)}>PDF</a>}
+                      {resource?.pdf && resource?.word && <span aria-hidden="true"> · </span>}
+                      {resource?.word && <a href={mediaUrl(resource.word)}>Word</a>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .resources {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .resources h2 {
+    font-size: var(--text-3xl);
+    text-align: center;
+    margin-bottom: var(--space-lg);
+  }
+
+  .intro {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  .intro :global(p) {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--color-bg-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+  }
+
+  th,
+  td {
+    padding: var(--space-md);
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+  }
+
+  thead th {
+    color: var(--color-primary);
+  }
+
+  tbody th {
+    color: var(--color-text-dark);
+  }
+
+  td a {
+    font-weight: var(--font-semibold);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  @media (max-width: 768px) {
+    .resources h2 {
+      font-size: var(--text-2xl);
+    }
+
+    th,
+    td {
+      padding: var(--space-sm) 0.375rem;
+      font-size: var(--text-sm);
+    }
+
+    thead th {
+      font-size: var(--text-xs);
+    }
+
+    td a {
+      display: block;
+    }
+
+    td span {
+      display: none;
+    }
+  }
+</style>

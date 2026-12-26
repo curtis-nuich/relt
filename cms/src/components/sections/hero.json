@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_sections_heroes",
+  "info": {
+    "displayName": "Hero",
+    "description": "Page heading, intro and illustration."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "highlight": {
+      "type": "string"
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "illustration": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "style": {
+      "type": "enumeration",
+      "enum": [
+        "home",
+        "page",
+        "plain"
+      ],
+      "default": "page"
+    }
+  }
+}

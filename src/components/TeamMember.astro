@@ -1,16 +1,16 @@
 ---
 interface Props {
   name: string;
-  role: string;
-  photo: string;
-  bio: string;
+  role: string | null;
+  photo?: string;
+  bio: string | null;
 }
 
 const { name, role, photo, bio } = Astro.props;
 ---
 
 <article class="team-member">
-  <img src={photo} alt={name} class="photo" />
+  {photo && <img src={photo} alt={name} class="photo" />}
   <h3>{name}</h3>
   <p class="role">{role}</p>
   <p class="bio">{bio}</p>

@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_resource_grids",
+  "info": {
+    "displayName": "Resource Grid",
+    "description": "Learning resources by level and skill."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "resources": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.resource"
+    }
+  }
+}

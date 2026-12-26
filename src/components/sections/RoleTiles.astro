@@ -1,0 +1,207 @@
+---
+import Section from "../Section.astro";
+import { markdown, newTab, type Section as Data } from "../../lib/strapi";
+import { icon } from "../../lib/icons";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, roles } = Astro.props.section;
+
+const colours: Record<string, string> = {
+  orange: "var(--color-primary)",
+  red: "var(--color-red)",
+  "light-blue": "var(--color-light-blue)",
+  purple: "var(--color-purple)",
+  blue: "var(--color-blue)",
+};
+---
+
+<Section>
+  {heading && <h2 class="section-title fade-in-up">{heading}</h2>}
+
+  <div class="tiles">
+    {
+      roles.map((role: Data) => (
+        <article
+          class="tile fade-in-up"
+          style={`--tile-colour: ${colours[role.colour] ?? colours.orange}`}
+        >
+          <div class="tile-header">
+            <h2>{role.heading}</h2>
+            {role.tagline && <p class="tagline">{role.tagline}</p>}
+          </div>
+
+          <div class="description" set:html={markdown(role.body)} />
+
+          {role.listItems.length > 0 && (
+            <div class="info">
+              {role.listHeading && <h3>{role.listHeading}</h3>}
+              <ul>
+                {role.listItems.map((item: Data) => (
+                  <li>
+                    <span class="icon" set:html={icon(item.icon)} />
+                    <span>{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {role.note && <p class="note">{role.note}</p>}
+
+          {role.action && (
+            <div class="cta-center">
+              <a href={role.action.url} class="btn btn-large" {...newTab(role.action)}>
+                {role.action.label}
+              </a>
+            </div>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    background: var(--color-bg-white);
+    border: 2px solid var(--tile-colour);
+    border-radius: var(--radius-md);
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - var(--space-xl) / 2);
+  }
+
+  .tile-header {
+    text-align: center;
+  }
+
+  .tile-header h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-dark);
+  }
+
+  .tagline {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--color-primary);
+    margin: 0;
+  }
+
+  .description {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .description :global(p) {
+    line-height: 1.7;
+    color: var(--color-text-medium);
+    margin: 0;
+  }
+
+  .info h3 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .info li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    line-height: 1.5;
+    color: var(--color-text-medium);
+  }
+
+  .icon {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    color: var(--tile-colour);
+  }
+
+  .icon :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .note {
+    font-size: var(--text-base);
+    text-align: center;
+    color: var(--color-text-medium);
+    font-style: italic;
+    margin: 0;
+  }
+
+  .cta-center {
+    text-align: center;
+    margin-top: auto;
+    padding-top: var(--space-md);
+  }
+
+  .btn-large {
+    padding: var(--space-md) var(--space-2xl);
+    font-size: var(--text-lg);
+    min-width: 200px;
+  }
+
+  @media (max-width: 900px) {
+    .tiles {
+      grid-template-columns: 1fr;
+      max-width: 640px;
+    }
+
+    .tile:last-child:nth-child(odd) {
+      width: auto;
+      justify-self: stretch;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .tiles {
+      gap: var(--space-lg);
+    }
+
+    .tile {
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tile-header h2 {
+      font-size: var(--text-xl);
+    }
+
+    .btn-large {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+</style>

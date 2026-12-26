@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_donates",
+  "info": {
+    "displayName": "Donate",
+    "description": "Donate button with a note beside it and text below."
+  },
+  "options": {},
+  "attributes": {
+    "action": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button",
+      "required": true
+    },
+    "note": {
+      "type": "text"
+    },
+    "body": {
+      "type": "richtext"
+    }
+  }
+}

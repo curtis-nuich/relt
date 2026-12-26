@@ -1,17 +1,24 @@
 ---
 import Nav from "./Nav.astro";
+import { getSettings, mediaUrl } from "../lib/strapi";
+
+const { logo } = await getSettings();
 ---
 
 <header>
   <div class="header-container">
     <a href="/" class="logo-link" aria-label="RELT Home">
-      <img
-        src="/relt-logo.png"
-        alt="RELT - Refugee English Language Tutoring"
-        class="logo"
-        width="200"
-        height="60"
-      />
+      {
+        logo && (
+          <img
+            src={mediaUrl(logo)}
+            alt={logo.alternativeText ?? ""}
+            class="logo"
+            width="200"
+            height="60"
+          />
+        )
+      }
     </a>
     <Nav />
   </div>

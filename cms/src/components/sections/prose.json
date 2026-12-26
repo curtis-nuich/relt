@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_proses",
+  "info": {
+    "displayName": "Prose",
+    "description": "Heading and rich text."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "body": {
+      "type": "richtext"
+    }
+  }
+}

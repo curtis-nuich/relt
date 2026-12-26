@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_elements_roles",
+  "info": {
+    "displayName": "Role"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "colour": {
+      "type": "enumeration",
+      "enum": [
+        "orange",
+        "red",
+        "light-blue",
+        "purple",
+        "blue"
+      ],
+      "default": "orange"
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "listHeading": {
+      "type": "string"
+    },
+    "listItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.list-item"
+    },
+    "note": {
+      "type": "text"
+    },
+    "action": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    }
+  }
+}

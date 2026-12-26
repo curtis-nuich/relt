@@ -1,0 +1,53 @@
+---
+import FAQItem from "../FAQItem.astro";
+import { markdown, type Section as Data } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, items } = Astro.props.section;
+---
+
+<section class="faq-group">
+  <div class="faq-section">
+    {heading && <h2>{heading}</h2>}
+    {
+      items.map((item: Data) => (
+        <FAQItem question={item.question} answer={markdown(item.answer)} />
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq-group {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  .faq-group:last-child {
+    padding-bottom: var(--space-3xl);
+  }
+
+  .faq-section {
+    max-width: 800px;
+    margin: 0 auto var(--space-2xl);
+  }
+
+  .faq-section h2 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-lg);
+  }
+
+  @media (max-width: 768px) {
+    .faq-group {
+      padding: 0 var(--space-md);
+    }
+
+    .faq-group:last-child {
+      padding-bottom: var(--space-2xl);
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Sections from "../components/Sections.astro";
+import { getPages, type Page } from "../lib/strapi";
+
+export async function getStaticPaths() {
+  const pages = await getPages();
+  return pages.map((page) => ({
+    params: { slug: page.slug === "home" ? undefined : page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout
+  title={page.seo?.metaTitle || `${page.title} - RELT`}
+  description={page.seo?.metaDescription}
+  image={page.seo?.ogImage}
+>
+  <Sections sections={page.sections} />
+</BaseLayout>

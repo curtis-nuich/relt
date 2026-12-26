@@ -9,9 +9,7 @@ const { question, answer } = Astro.props;
 
 <details class="faq-item">
   <summary>{question}</summary>
-  <div class="answer">
-    <p>{answer}</p>
-  </div>
+  <div class="answer" set:html={answer} />
 </details>
 
 <style>
@@ -59,7 +57,7 @@ const { question, answer } = Astro.props;
     padding: 0 var(--space-md) var(--space-md);
   }
 
-  .answer p {
+  .answer :global(p) {
     margin-bottom: 0;
   }
 

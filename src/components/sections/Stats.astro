@@ -1,0 +1,25 @@
+---
+import Section from "../Section.astro";
+import StatsGrid from "../StatsGrid.astro";
+import type { Section as Data } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, stats } = Astro.props.section;
+---
+
+<Section class="stats-section">
+  <div class="stats-wrapper fade-in-up">
+    {heading && <h2 class="section-title">{heading}</h2>}
+    <StatsGrid stats={stats} />
+  </div>
+</Section>
+
+<style>
+  .stats-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+</style>

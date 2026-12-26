@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_role_tiles",
+  "info": {
+    "displayName": "Role Tiles",
+    "description": "Ways to get involved, e.g. Student, Tutor, Partner."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "roles": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.role"
+    }
+  }
+}

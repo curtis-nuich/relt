@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Page",
+    "description": "A site page built from sections."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "regex": "^[a-z0-9-]+(/[a-z0-9-]+)*$"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero",
+        "sections.prose",
+        "sections.stats",
+        "sections.card-grid",
+        "sections.role-tiles",
+        "sections.team-grid",
+        "sections.faq",
+        "sections.document-list",
+        "sections.resource-grid",
+        "sections.testimonials",
+        "sections.cta-banner",
+        "sections.donate",
+        "sections.contact"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_elements_resources",
+  "info": {
+    "displayName": "Resource"
+  },
+  "options": {},
+  "attributes": {
+    "level": {
+      "type": "enumeration",
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "required": true
+    },
+    "skill": {
+      "type": "enumeration",
+      "enum": [
+        "Listening",
+        "Reading",
+        "Writing",
+        "Speaking"
+      ],
+      "required": true
+    },
+    "pdf": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "word": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    }
+  }
+}

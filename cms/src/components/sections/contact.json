@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_contacts",
+  "info": {
+    "displayName": "Contact",
+    "description": "Contact email and social links from Site Settings."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "subheading": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text"
+    },
+    "socialHeading": {
+      "type": "string"
+    },
+    "footnote": {
+      "type": "richtext"
+    }
+  }
+}

@@ -1,0 +1,204 @@
+---
+import Section from "../Section.astro";
+import { getSettings, markdown, type Section as Data } from "../../lib/strapi";
+import { socialPlatforms } from "../../lib/social";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, subheading, body, socialHeading, footnote } = Astro.props.section;
+const { email, socialLinks } = await getSettings();
+---
+
+<Section class="contact-section">
+  <div class="contact-container fade-in-up">
+    <div class="contact-header">
+      {heading && <h2>{heading}</h2>}
+      {subheading && <h3 class="contact-subheading">{subheading}</h3>}
+    </div>
+
+    {body && <p class="contact-description">{body}</p>}
+
+    {
+      email && (
+        <div class="contact-methods">
+          <a href={`mailto:${email}`} class="email-link">
+            {email}
+          </a>
+        </div>
+      )
+    }
+
+    <div class="social-section">
+      {socialHeading && <h4>{socialHeading}</h4>}
+      <div class="social-grid">
+        {
+          socialLinks.map((link) => (
+            <a
+              href={link.url}
+              class="social-item"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path d={socialPlatforms[link.platform].icon} />
+              </svg>
+              <span>{socialPlatforms[link.platform].label}</span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="footnote" set:html={markdown(footnote)} />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .contact-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  .contact-header h2 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-dark);
+  }
+
+  .contact-subheading {
+    color: var(--color-primary);
+    font-size: var(--text-xl);
+    margin: 0;
+  }
+
+  .contact-description {
+    text-align: center;
+    font-size: var(--text-lg);
+    color: var(--color-text-medium);
+    margin-bottom: var(--space-2xl);
+    line-height: 1.7;
+  }
+
+  .contact-methods {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .email-link {
+    display: inline-block;
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-primary);
+    padding: var(--space-md) var(--space-xl);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+  }
+
+  .email-link:hover,
+  .email-link:focus {
+    background: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .social-section {
+    background: var(--color-bg-white);
+    padding: var(--space-2xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .social-section h4 {
+    text-align: center;
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-xl);
+    color: var(--color-text-dark);
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+  }
+
+  .social-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    color: var(--color-text-medium);
+    background: var(--color-bg-primary);
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-semibold);
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+  }
+
+  .social-item:hover,
+  .social-item:focus {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .social-item svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .footnote :global(p) {
+    font-size: var(--text-sm);
+    color: var(--color-text-medium);
+    text-align: center;
+    margin-top: var(--space-md);
+    line-height: 1.6;
+  }
+
+  .footnote :global(em) {
+    color: var(--color-text-light);
+  }
+
+  @media (max-width: 768px) {
+    .contact-header h2 {
+      font-size: var(--text-2xl);
+    }
+
+    .contact-subheading {
+      font-size: var(--text-lg);
+    }
+
+    .social-section {
+      padding: var(--space-lg);
+    }
+
+    .social-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .email-link:hover,
+    .social-item:hover {
+      transform: none;
+    }
+  }
+</style>

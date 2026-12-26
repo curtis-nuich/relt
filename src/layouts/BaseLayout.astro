@@ -1,14 +1,20 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { getSettings, mediaUrl, type Media } from "../lib/strapi";
 import "../styles/global.css";
 
 interface Props {
   title: string;
-  description: string;
+  description?: string | null;
+  image?: Media | null;
 }
 
-const { title, description } = Astro.props;
+const { defaultSeo } = await getSettings();
+const { title } = Astro.props;
+const description = Astro.props.description || defaultSeo?.metaDescription || "";
+const image = Astro.props.image || defaultSeo?.ogImage;
+const imageURL = image ? mediaUrl(image) : `${Astro.site}relt-primary.png`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -24,7 +30,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={`${Astro.site}relt-primary.png`} />
+    <meta property="og:image" content={imageURL} />
 
     <link rel="canonical" href={canonicalURL} />
     <title>{title}</title>
@@ -46,5 +52,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </main>
 
     <Footer />
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -100px 0px" },
+      );
+
+      document.querySelectorAll(".fade-in-up").forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
   </body>
 </html>

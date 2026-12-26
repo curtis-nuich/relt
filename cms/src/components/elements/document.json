@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_elements_documents",
+  "info": {
+    "displayName": "Document",
+    "description": "A download (PDF and/or Word) or a web link."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "tag": {
+      "type": "string"
+    },
+    "pdf": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "word": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

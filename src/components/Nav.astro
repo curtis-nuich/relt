@@ -1,12 +1,21 @@
 ---
+import { getSettings } from "../lib/strapi";
+
 const currentPath = Astro.url.pathname;
 
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/get-involved", label: "Get Involved" },
-  { href: "/about-us", label: "About Us" },
-  { href: "/faq", label: "FAQ" },
-];
+const { navigation } = await getSettings();
+const navItems = navigation
+  .filter((item) => item.url || item.children?.length)
+  .map((item) => ({
+    href: item.url ?? "",
+    label: item.label,
+    children: (item.children ?? []).map((child) => ({ href: child.url, label: child.label })),
+  }));
+
+const isCurrent = (href: string) =>
+  currentPath === href ||
+  currentPath === href + "/" ||
+  (href !== "/" && currentPath.startsWith(href));
 ---
 
 <nav aria-label="Main navigation">
@@ -21,11 +30,43 @@ const navItems = [
 
   <ul id="main-nav" class="nav-list">
     {
-      navItems.map((item) => {
-        const isActive =
-          currentPath === item.href ||
-          currentPath === item.href + "/" ||
-          (item.href !== "/" && currentPath.startsWith(item.href));
+      navItems.map((item, index) => {
+        if (item.children.length) {
+          const isActive = item.children.some((child) => isCurrent(child.href));
+          const id = `nav-dropdown-${index}`;
+
+          return (
+            <li class="has-dropdown">
+              <button
+                type="button"
+                class:list={["nav-link", "dropdown-toggle", { active: isActive }]}
+                aria-expanded="false"
+                aria-controls={id}
+              >
+                {item.label}
+                <span class="caret" aria-hidden="true" />
+              </button>
+              <ul id={id} class="dropdown">
+                {item.children.map((child) => {
+                  const isChildActive = isCurrent(child.href);
+                  return (
+                    <li>
+                      <a
+                        href={child.href}
+                        class:list={["dropdown-link", { active: isChildActive }]}
+                        aria-current={isChildActive ? "page" : undefined}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+          );
+        }
+
+        const isActive = isCurrent(item.href);
 
         return (
           <li>
@@ -104,7 +145,7 @@ const navItems = [
   .nav-list {
     display: flex;
     list-style: none;
-    gap: var(--space-md);
+    gap: var(--space-xs);
     margin: 0;
     padding: 0;
   }
@@ -112,7 +153,7 @@ const navItems = [
   .nav-link {
     color: white;
     font-weight: var(--font-semibold);
-    padding: var(--space-xs) var(--space-md);
+    padding: var(--space-xs);
     border-radius: var(--radius-sm);
     transition: background var(--transition-base);
     display: block;
@@ -129,7 +170,84 @@ const navItems = [
     background: rgba(255, 255, 255, 0.3);
   }
 
-  @media (max-width: 768px) {
+  .has-dropdown {
+    position: relative;
+  }
+
+  .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background: none;
+    border: none;
+    font: inherit;
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+  }
+
+  .caret {
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--transition-base);
+  }
+
+  .dropdown-toggle[aria-expanded="true"] .caret {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    list-style: none;
+    margin: var(--space-xs) 0 0;
+    padding: var(--space-xs);
+    background: var(--color-bg-white);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .dropdown::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: var(--space-xs);
+  }
+
+  .dropdown-toggle[aria-expanded="true"] + .dropdown {
+    display: block;
+  }
+
+  .dropdown-link {
+    display: block;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-dark);
+    font-weight: var(--font-semibold);
+    white-space: nowrap;
+  }
+
+  .dropdown-link:hover,
+  .dropdown-link:focus,
+  .dropdown-link.active {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+
+  @media (hover: hover) and (min-width: 1181px) {
+    .has-dropdown:hover .dropdown {
+      display: block;
+    }
+  }
+
+  @media (max-width: 1180px) {
     .mobile-toggle {
       display: block;
     }
@@ -163,11 +281,47 @@ const navItems = [
     .nav-link {
       padding: var(--space-sm) var(--space-md);
       width: 100%;
+      white-space: normal;
+    }
+
+    .dropdown-toggle {
+      justify-content: space-between;
+    }
+
+    .dropdown {
+      position: static;
+      min-width: 0;
+      margin: 0;
+      padding: 0 0 0 var(--space-md);
+      background: none;
+      box-shadow: none;
+    }
+
+    .dropdown::before {
+      display: none;
+    }
+
+    .dropdown-link {
+      color: white;
+      padding: var(--space-sm) var(--space-md);
+      white-space: normal;
+    }
+
+    .dropdown-link:hover,
+    .dropdown-link:focus {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .dropdown-link.active {
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .nav-list,
+    .caret,
     .hamburger,
     .hamburger::before,
     .hamburger::after {
@@ -183,7 +337,7 @@ const navItems = [
     z-index: 99;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1180px) {
     .nav-backdrop.open {
       display: block;
     }
@@ -233,10 +387,44 @@ const navItems = [
       }
     });
 
-    navList.querySelectorAll(".nav-link").forEach((link) => {
+    navList.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         closeNav();
       });
     });
   }
+
+  const dropdownToggles = document.querySelectorAll(".dropdown-toggle");
+
+  const closeDropdowns = (except) => {
+    dropdownToggles.forEach((toggle) => {
+      if (toggle !== except) toggle.setAttribute("aria-expanded", "false");
+    });
+  };
+
+  dropdownToggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+      closeDropdowns(toggle);
+      toggle.setAttribute("aria-expanded", String(!isExpanded));
+    });
+
+    toggle.parentElement.addEventListener("focusout", (e) => {
+      if (!toggle.parentElement.contains(e.relatedTarget)) {
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".has-dropdown")) closeDropdowns();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const open = document.querySelector('.dropdown-toggle[aria-expanded="true"]');
+    if (e.key === "Escape" && open) {
+      closeDropdowns();
+      open.focus();
+    }
+  });
 </script>

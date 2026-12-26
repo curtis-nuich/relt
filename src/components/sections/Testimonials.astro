@@ -1,0 +1,110 @@
+---
+import Section from "../Section.astro";
+import { getTestimonials, newTab, type Section as Data, type Testimonial } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, body, testimonials, action } = Astro.props.section;
+const quotes: Testimonial[] = testimonials.length ? testimonials : await getTestimonials();
+---
+
+<Section>
+  <div class="testimonials">
+    {heading && <h2 class="section-title fade-in-up">{heading}</h2>}
+    {body && <p class="intro fade-in-up">{body}</p>}
+
+    <div class="quotes">
+      {
+        quotes.map((quote) => (
+          <figure class="quote fade-in-up">
+            <blockquote>
+              <p>{quote.quote}</p>
+            </blockquote>
+            {(quote.name || quote.role) && (
+              <figcaption>
+                {quote.name && <span class="name">{quote.name}</span>}
+                {quote.role && <span class="role">{quote.role}</span>}
+              </figcaption>
+            )}
+          </figure>
+        ))
+      }
+    </div>
+
+    {
+      action && (
+        <div class="cta-center">
+          <a href={action.url} class="btn" {...newTab(action)}>
+            {action.label}
+          </a>
+        </div>
+      )
+    }
+  </div>
+</Section>
+
+<style>
+  .testimonials {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .intro {
+    text-align: center;
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto var(--space-2xl);
+  }
+
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+  }
+
+  .quote {
+    margin: 0;
+    background: var(--color-bg-white);
+    padding: var(--space-xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    border-top: 4px solid var(--color-primary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  blockquote {
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  blockquote p {
+    white-space: pre-line;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .name {
+    font-weight: var(--font-semibold);
+    color: var(--color-text-dark);
+  }
+
+  .role {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+  }
+
+  .cta-center {
+    text-align: center;
+    margin-top: var(--space-2xl);
+  }
+</style>

@@ -1,0 +1,203 @@
+---
+import Section from "../Section.astro";
+import { markdown, mediaUrl, type Section as Data } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, highlight, body, illustration, style } = Astro.props.section;
+---
+
+{
+  style === "home" && (
+    <Section class="hero-section">
+      <div class="hero-container fade-in-up">
+        <h1 class="hero-title">
+          {heading}
+          {highlight && (
+            <>
+              {" "}
+              <span class="highlight">{highlight}</span>
+            </>
+          )}
+        </h1>
+        <div class="hero-description" set:html={markdown(body)} />
+      </div>
+    </Section>
+  )
+}
+
+{
+  style === "page" && (
+    <Section class="page-hero">
+      <div class="story-container fade-in-up">
+        <h1>
+          <span class="page-heading">{heading}</span>
+        </h1>
+        <div class="story-content" set:html={markdown(body)} />
+      </div>
+    </Section>
+  )
+}
+
+{
+  style !== "plain" && illustration && (
+    <Section class="image-section">
+      <div class="image-container fade-in-up">
+        <img
+          src={mediaUrl(illustration)}
+          alt={illustration.alternativeText ?? ""}
+          class="center-image"
+        />
+      </div>
+    </Section>
+  )
+}
+
+{
+  style === "plain" && (
+    <Section>
+      <div class="plain-hero">
+        <h1>
+          <span class="page-heading">{heading}</span>
+        </h1>
+        <div class="story-content" set:html={markdown(body)} />
+        {illustration && (
+          <div class="image-container plain-image fade-in-up">
+            <img
+              src={mediaUrl(illustration)}
+              alt={illustration.alternativeText ?? ""}
+              class="center-image"
+            />
+          </div>
+        )}
+      </div>
+    </Section>
+  )
+}
+
+<style>
+  :global(.hero-section) {
+    position: relative;
+    background-image:
+      linear-gradient(rgba(241, 110, 39, 0.06) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(241, 110, 39, 0.06) 2px, transparent 2px);
+    background-size: 40px 40px;
+    background-color: var(--color-primary-light);
+  }
+
+  :global(.hero-section::after) {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(to bottom, transparent, var(--color-bg-primary));
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: var(--space-xl);
+    color: var(--color-text-dark);
+  }
+
+  .highlight {
+    color: var(--color-primary);
+    display: inline-block;
+  }
+
+  .hero-description {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--color-text-medium);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-description :global(p) {
+    margin: 0;
+  }
+
+  .hero-description :global(p + p) {
+    margin-top: var(--space-md);
+  }
+
+  .hero-description :global(strong) {
+    color: var(--color-primary);
+    font-weight: var(--font-semibold);
+  }
+
+  .story-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .story-container h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: var(--space-xl);
+    color: var(--color-text-dark);
+  }
+
+  .story-content :global(p) {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--color-text-medium);
+    margin-bottom: var(--space-lg);
+  }
+
+  .story-content :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .plain-hero {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .plain-hero h1 {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .plain-image {
+    padding: var(--space-3xl) var(--space-lg) 0;
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2rem;
+    }
+
+    .hero-description {
+      font-size: var(--text-base);
+    }
+
+    .story-container h1 {
+      font-size: 2rem;
+    }
+
+    .story-content :global(p) {
+      font-size: var(--text-base);
+    }
+
+    .plain-image {
+      padding: var(--space-2xl) var(--space-md) 0;
+    }
+  }
+</style>

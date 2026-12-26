@@ -1,0 +1,91 @@
+---
+import Section from "../Section.astro";
+import { markdown, type Section as Data } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, body } = Astro.props.section;
+---
+
+<Section>
+  <div class="prose fade-in-up">
+    {heading && <h2>{heading}</h2>}
+    <div class="prose-body" set:html={markdown(body)} />
+  </div>
+</Section>
+
+<style>
+  .prose {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .prose h2 {
+    font-size: var(--text-3xl);
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  .prose-body :global(p),
+  .prose-body :global(li) {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+  }
+
+  .prose-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose-body :global(ul),
+  .prose-body :global(ol) {
+    margin: 0 0 var(--space-md);
+    padding-left: var(--space-xl);
+  }
+
+  .prose-body :global(li) {
+    margin-bottom: var(--space-xs);
+  }
+
+  .prose-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-lg) 0 var(--space-xl);
+    background: var(--color-bg-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .prose-body :global(th),
+  .prose-body :global(td) {
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+
+  .prose-body :global(th) {
+    color: var(--color-primary);
+  }
+
+  .prose-body :global(tr:last-child td) {
+    border-bottom: none;
+  }
+
+  @media (max-width: 768px) {
+    .prose h2 {
+      font-size: var(--text-2xl);
+    }
+
+    .prose-body :global(table) {
+      display: block;
+      overflow-x: auto;
+    }
+
+    .prose-body :global(p),
+    .prose-body :global(li) {
+      font-size: var(--text-base);
+    }
+  }
+</style>

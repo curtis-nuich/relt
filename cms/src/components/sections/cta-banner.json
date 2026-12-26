@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_sections_cta_banners",
+  "info": {
+    "displayName": "CTA Banner"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "action": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    },
+    "note": {
+      "type": "text"
+    },
+    "style": {
+      "type": "enumeration",
+      "enum": [
+        "orange",
+        "light"
+      ],
+      "default": "orange"
+    }
+  }
+}

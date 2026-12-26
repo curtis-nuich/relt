@@ -1,0 +1,143 @@
+---
+import Section from "../Section.astro";
+import { markdown, newTab, type Section as Data } from "../../lib/strapi";
+
+interface Props {
+  section: Data;
+}
+
+const { heading, body, action, note, style } = Astro.props.section;
+---
+
+<Section>
+  <div class:list={["cta-card", "fade-in-up", { light: style === "light" }]}>
+    {heading && <h2>{heading}</h2>}
+    <div class="cta-body" set:html={markdown(body)} />
+    {
+      action && (
+        <a href={action.url} class="cta-button" {...newTab(action)}>
+          {action.label}
+        </a>
+      )
+    }
+    {note && <p class="cta-note">{note}</p>}
+  </div>
+</Section>
+
+<style>
+  .cta-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--color-primary);
+    padding: var(--space-3xl) var(--space-2xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+
+  .cta-card h2 {
+    color: white;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-3xl);
+  }
+
+  .cta-body :global(p) {
+    color: white;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-xl);
+  }
+
+  .cta-button {
+    display: inline-block;
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: var(--color-primary);
+    background: white;
+    padding: var(--space-md) var(--space-2xl);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+    position: relative;
+  }
+
+  .cta-button::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width 0.3s ease;
+  }
+
+  .cta-button:hover::after {
+    width: calc(100% - var(--space-2xl) * 2);
+  }
+
+  .cta-button:hover,
+  .cta-button:focus {
+    background: var(--color-primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .cta-note {
+    color: white;
+    font-size: var(--text-sm);
+    margin: var(--space-lg) 0 0;
+  }
+
+  .light {
+    background: var(--color-bg-white);
+    box-shadow: var(--shadow-md);
+  }
+
+  .light h2 {
+    color: var(--color-text-dark);
+  }
+
+  .light .cta-body :global(p),
+  .light .cta-note {
+    color: var(--color-text-medium);
+  }
+
+  .light .cta-button {
+    color: white;
+    background: var(--color-primary);
+  }
+
+  .light .cta-button:hover,
+  .light .cta-button:focus {
+    background: var(--color-primary-dark);
+  }
+
+  @media (max-width: 768px) {
+    .cta-card {
+      padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .cta-card h2 {
+      font-size: var(--text-2xl);
+    }
+
+    .cta-body :global(p) {
+      font-size: var(--text-base);
+    }
+
+    .cta-button {
+      font-size: var(--text-lg);
+      padding: var(--space-sm) var(--space-xl);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-button:hover {
+      transform: none;
+    }
+
+    .cta-button::after {
+      transition: none;
+    }
+  }
+</style>
