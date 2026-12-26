@@ -231,7 +231,7 @@ resource cms 'Microsoft.Web/sites@2025-03-01' = {
     virtualNetworkSubnetId: vnet::appSubnet.id
     siteConfig: {
       linuxFxVersion: 'NODE|24-lts'
-      appCommandLine: 'npm run start'
+      appCommandLine: 'node node_modules/@strapi/strapi/bin/strapi.js start'
       alwaysOn: true
       http20Enabled: true
       minTlsVersion: '1.3'
@@ -285,7 +285,8 @@ resource cms 'Microsoft.Web/sites@2025-03-01' = {
       NODE_ENV: 'production'
       HOST: '0.0.0.0'
       PUBLIC_URL: cmsUrl
-      SCM_DO_BUILD_DURING_DEPLOYMENT: 'true'
+      SCM_DO_BUILD_DURING_DEPLOYMENT: 'false'
+      WEBSITE_RUN_FROM_PACKAGE: '1'
       WEBSITES_CONTAINER_START_TIME_LIMIT: '600'
       APP_KEYS: '@Microsoft.KeyVault(VaultName=${vault.name};SecretName=app-keys)'
       API_TOKEN_SALT: '@Microsoft.KeyVault(VaultName=${vault.name};SecretName=api-token-salt)'
